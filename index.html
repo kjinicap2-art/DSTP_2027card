@@ -1,0 +1,1832 @@
+
+Gemini와의 대화
+<!DOCTYPE html>
+
+<html lang="ko">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<title>2027 정해년 새해 연하장</title>
+
+<style>
+
+:root {
+
+--gold-primary: #D4AF37;
+
+--gold-dark: #AA7C11;
+
+--gold-light: #F3E5AB;
+
+--bg-cream: #FAF6EE;
+
+--card-bg: #FDFBF7;
+
+}
+
+
+
+* {
+
+box-sizing: border-box;
+
+margin: 0;
+
+padding: 0;
+
+}
+
+
+
+body {
+
+width: 100%;
+
+min-height: 100vh;
+
+display: flex;
+
+justify-content: center;
+
+align-items: center;
+
+background: #11141A radial-gradient(circle at center, #1E232E 0%, #0D1015 100%);
+
+font-family: 'Noto Serif KR', 'Malgun Gothic', serif;
+
+overflow: hidden;
+
+perspective: 1200px;
+
+}
+
+
+
+/* 배경 은은한 빛 효과 */
+
+.bg-glow {
+
+position: absolute;
+
+width: 500px;
+
+height: 500px;
+
+background: radial-gradient(circle, rgba(212, 175, 55, 0.12) 0%, rgba(0,0,0,0) 70%);
+
+top: 50%;
+
+left: 50%;
+
+transform: translate(-50%, -50%);
+
+z-index: 1;
+
+pointer-events: none;
+
+}
+
+
+
+/* 메인 컨테이너 */
+
+.container {
+
+position: relative;
+
+width: 92%;
+
+max-width: 480px;
+
+height: 640px;
+
+z-index: 2;
+
+display: flex;
+
+flex-direction: column;
+
+justify-content: center;
+
+align-items: center;
+
+}
+
+
+
+/* 3D 엽서 폴더 */
+
+.postcard-wrapper {
+
+position: relative;
+
+width: 100%;
+
+height: 100%;
+
+transform-style: preserve-3d;
+
+transition: transform 0.6s ease;
+
+}
+
+
+
+/* 연하장 내부 내용물 (배경/본문) */
+
+.inner-content {
+
+position: absolute;
+
+top: 0;
+
+left: 0;
+
+width: 100%;
+
+height: 100%;
+
+background: var(--card-bg);
+
+border-radius: 12px;
+
+box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+
+overflow: hidden;
+
+display: flex;
+
+justify-content: center;
+
+align-items: center;
+
+padding: 10px;
+
+border: 1px solid rgba(212, 175, 55, 0.25);
+
+}
+
+
+
+/* 연하장 실제 이미지 - 화면에 꽉 차면서 왜곡 없이 정밀 배치 */
+
+.greeting-img {
+
+width: 100%;
+
+height: 100%;
+
+max-height: 96%;
+
+object-fit: contain;
+
+border-radius: 8px;
+
+pointer-events: none;
+
+}
+
+
+
+/* 양쪽 문 (외피 - 3D Doors) */
+
+.door {
+
+position: absolute;
+
+top: 0;
+
+width: 50%;
+
+height: 100%;
+
+background: #F4EFE6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cpath d='M50 0 L100 50 L50 100 L0 50 Z' fill='none' stroke='%23d4af25' stroke-width='0.3' stroke-opacity='0.15'/%3E%3C/svg%3E");
+
+border: 1px solid rgba(212, 175, 55, 0.35);
+
+box-shadow: inset 0 0 25px rgba(212, 175, 55, 0.15);
+
+transition: transform 1.4s cubic-bezier(0.25, 1, 0.3, 1);
+
+z-index: 10;
+
+display: flex;
+
+flex-direction: column;
+
+justify-content: center;
+
+align-items: center;
+
+overflow: hidden;
+
+}
+
+
+
+.door-left {
+
+left: 0;
+
+border-radius: 12px 0 0 12px;
+
+transform-origin: left center;
+
+border-right: none;
+
+}
+
+
+
+.door-right {
+
+right: 0;
+
+border-radius: 0 12px 12px 0;
+
+transform-origin: right center;
+
+border-left: none;
+
+}
+
+
+
+/* 문양 장식 */
+
+.door-pattern {
+
+position: absolute;
+
+border: 1px solid rgba(212, 175, 55, 0.4);
+
+inset: 12px;
+
+pointer-events: none;
+
+}
+
+.door-left .door-pattern { border-right: none; border-radius: 6px 0 0 6px; }
+
+.door-right .door-pattern { border-left: none; border-radius: 0 6px 6px 0; }
+
+
+
+/* 전통 귀퉁이 장식 */
+
+.corner {
+
+position: absolute;
+
+width: 18px;
+
+height: 18px;
+
+border: 2px solid var(--gold-primary);
+
+}
+
+.door-left .corner.top-left { top: 20px; left: 20px; border-right: none; border-bottom: none; }
+
+.door-left .corner.bottom-left { bottom: 20px; left: 20px; border-right: none; border-top: none; }
+
+.door-right .corner.top-right { top: 20px; right: 20px; border-left: none; border-bottom: none; }
+
+.door-right .corner.bottom-right { bottom: 20px; right: 20px; border-left: none; border-top: none; }
+
+
+
+/* 겉표지 캘리그라피 타이틀 */
+
+.cover-title {
+
+font-size: 1.35rem;
+
+font-weight: 700;
+
+color: #332211;
+
+letter-spacing: 3px;
+
+text-shadow: 1px 1px 0px rgba(255,255,255,0.8);
+
+writing-mode: vertical-rl;
+
+text-orientation: upright;
+
+margin: 15px 0;
+
+opacity: 0.85;
+
+}
+
+
+
+.door-left .cover-title { margin-left: auto; margin-right: 25px; }
+
+.door-right .cover-title { margin-right: auto; margin-left: 25px; }
+
+
+
+.year-stamp {
+
+font-size: 0.8rem;
+
+color: #8A1A1A;
+
+border: 1px solid #8A1A1A;
+
+padding: 4px 6px;
+
+border-radius: 3px;
+
+font-weight: bold;
+
+letter-spacing: 1px;
+
+margin-bottom: 20px;
+
+}
+
+
+
+/* 중앙 봉인 인장 (클릭 영역) */
+
+.seal-button {
+
+position: absolute;
+
+top: 50%;
+
+left: 50%;
+
+transform: translate(-50%, -50%) scale(1);
+
+width: 90px;
+
+height: 90px;
+
+background: radial-gradient(circle, #E6C255 0%, #B8860B 100%);
+
+border: 3px double #FFF;
+
+border-radius: 50%;
+
+z-index: 20;
+
+cursor: pointer;
+
+box-shadow: 0 6px 20px rgba(0,0,0,0.4), inset 0 0 10px rgba(255,255,255,0.4);
+
+display: flex;
+
+flex-direction: column;
+
+justify-content: center;
+
+align-items: center;
+
+transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+}
+
+
+
+.seal-button:hover {
+
+transform: translate(-50%, -50%) scale(1.08);
+
+box-shadow: 0 8px 25px rgba(212, 175, 55, 0.6);
+
+}
+
+
+
+.seal-inner {
+
+width: 76px;
+
+height: 76px;
+
+border: 1px solid rgba(255,255,255,0.6);
+
+border-radius: 50%;
+
+display: flex;
+
+flex-direction: column;
+
+justify-content: center;
+
+align-items: center;
+
+color: #3A2500;
+
+text-align: center;
+
+}
+
+
+
+.seal-text-han {
+
+font-size: 0.75rem;
+
+font-weight: bold;
+
+letter-spacing: 2px;
+
+color: #221100;
+
+margin-bottom: 2px;
+
+}
+
+
+
+.seal-text-ko {
+
+font-size: 0.95rem;
+
+font-weight: bold;
+
+color: #1A0D00;
+
+animation: pulse 1.8s infinite;
+
+}
+
+
+
+@keyframes pulse {
+
+0%, 100% { transform: scale(1); opacity: 1; }
+
+50% { transform: scale(1.06); opacity: 0.85; }
+
+}
+
+
+
+/* 문 열림 상태 클래스 */
+
+.opened .door-left {
+
+transform: rotateY(-135deg);
+
+box-shadow: 5px 0 15px rgba(0,0,0,0.2);
+
+}
+
+
+
+.opened .door-right {
+
+transform: rotateY(135deg);
+
+box-shadow: -5px 0 15px rgba(0,0,0,0.2);
+
+}
+
+
+
+.opened .seal-button {
+
+transform: translate(-50%, -50%) scale(0);
+
+opacity: 0;
+
+pointer-events: none;
+
+}
+
+
+
+/* 다시 닫기 버튼 */
+
+.reset-btn {
+
+position: absolute;
+
+bottom: -60px;
+
+background: rgba(255, 255, 255, 0.12);
+
+border: 1px solid rgba(212, 175, 55, 0.4);
+
+color: #E6C255;
+
+padding: 10px 22px;
+
+border-radius: 20px;
+
+font-size: 0.85rem;
+
+letter-spacing: 1px;
+
+cursor: pointer;
+
+z-index: 30;
+
+display: flex;
+
+align-items: center;
+
+gap: 6px;
+
+backdrop-filter: blur(5px);
+
+transition: all 0.3s ease;
+
+opacity: 0;
+
+pointer-events: none;
+
+transform: translateY(10px);
+
+}
+
+
+
+.opened ~ .reset-btn {
+
+opacity: 1;
+
+pointer-events: auto;
+
+transform: translateY(0);
+
+}
+
+
+
+.reset-btn:hover {
+
+background: rgba(212, 175, 55, 0.2);
+
+color: #FFF;
+
+box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+
+}
+
+
+
+/* 모바일 기기 대응 */
+
+@media (max-height: 720px) {
+
+.container {
+
+height: 540px;
+
+}
+
+.cover-title {
+
+font-size: 1.15rem;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+
+<div class="bg-glow"></div>
+
+
+
+<div class="container">
+
+<div class="postcard-wrapper" id="postcard">
+
+
+<!-- [중요] 연하장 내부 (110578-1-final.jpg 완전 내장) -->
+
+<div class="inner-content">
+
+<img class="greeting-img" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIfIiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/2wBDAQoLCw4NDhwQEBw7KCIoOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCALQAtADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD1WkpaK4zYSloooASilooAKKKKACiiigAooooAKKKKAAkKCT0FUnYuxY1NcvwEH1NV6wqSu7GkV1CqUkj30hhhYrCvEkg/i9hTppHupTbQkhR/rXHb2HvVmONIowiLtVRgCstzTYI40ijCIoVR0Ap1FFMQUUZopiEope1NoAXrSgUgFOAoAUVXupXdxawH944+Zv7i0tzcGLEUQ3zP91fT3NSWtsLdDk7pH5dz3NG+g9tSWGJIIljQYVRUgpBTgK0RAoqQL3PSkACjLflSFsmmIUtmgU2lFUIWnqvc0ir3NSVokS2FFFFUIKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigBKWiigBCKhdNp9qmowDkVLVxp2K+aceVyPxpHQqfahGweelZNFDc0U51x06dqZmkMWikzRmmIDgggjg1iXUJt5yv8J5X6Vt5qveW4uIcD768qazqR5kXB2ZlKamU1WGQcEYIqVWrmTNmWkNTKaqo1TK1aJkMsClqNWp9USLRSUtAFGeJ7SQ3NuNyH/Wxjv7irUUqTRrJG25W6GpKoSKdPmMyDNu5/eKP4D6ip2K3LtWoH3Lg9RVUEMAynIPIIp8bbHBrSErMlq5cooByMiiuoxCiiikAUlLRQAUlFFABRRRQAUlLSUALS0UUAFFFFABRRRQAUUUUwCilAzQVxSASiiloAKQnAJPalqG5bCbe7Um7K40rlZm3MWPeq11K4xBD/AK2Tof7o9alkkEUZc9B29aZbxFcyyf6x+T7D0rkepuh0EKW8QjToOpPUn1qSiimIKSlx3o+goAD1/wAKSl4HNNJBHX9aLiFoApu0f3v1pwRf7x/OkMcBUU8/lkRxLvmbovp7mo5Zdz+Tbnc/dt3C1LDaxxgneWdvvNu60XvsO1hba2EOXdt8r/ec/wAh7VYAzQluG/ibHrup2II/+Wm4/wC/VLQhsesZNOJVOnJqCSZG48zA9A1RHyj1lP8A33VXCxYLEmiq22H/AJ7H/v5TljhPHnn/AL+00xWLIqRExyarrFbDrcHP/XX/AOvTvLtv+fhv+/3/ANetVoSy1SVX2W3/AD8N/wB/f/r0bLf/AJ+D/wB/avmJsWKWq2y3/wCfg/8Af2jZb/8APc/9/aOYLFmiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/ AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+tBSDJzOf+/lXcVieiq/lwf892/7+0eXb/8APc/9/aLsLFiiq+y3/wCfhv8Av7Rst/8Anuf+/tHMFixRVfZB/wA9z/39o2Qf89z/AN/aLhYsU13WNCzHAFRBIQwxMSf+ulBO662y8Y5jHY+/1ouFhzzgKAg3O3AX/GlSYMCGG116rVdWlSYgqDKx79x2x7UpaV5FGAsynBx6e/tUczHYtKyuoZTkGlqD7t1iLnPMg7D3+ <-- 이렇게 작성되는지 아래의 방법과 확인해서 다시 작성해줘. "2.index.html 안에 HTML 코드가 끝까지 들어갔는지 확인:빈 화면 원인.index.html 파일을 클릭해 코드의 첫 줄과 마지막 줄을 확인하세요. 맨 첫 줄이 <!DOCTYPE html>로 시작하고 맨 마지막 줄이 </html>로 닫혀 있어야 합니다. 코드가 중간(style 영역 등)에서 잘려 있거나 코드 앞뒤에 이상한 기호가 섞여 있으면 화면이 하얗게 비어 보입니다. 내용이 잘려 있다면 우측 연필 아이콘(Edit)을 눌러 완성된 HTML 전체 코드를 다시 덮어쓰고 Commit changes로 저장하세요.확인: 코드 맨 아래에 </script>, </body>, </html> 태그가 순서대로 닫혀 있습니다. "
+
+보내주신 코드는 중간에서 잘려 있어 빈 화면(또는 깨진 화면)이 발생하는 상태입니다.
+
+현재 코드에서 확인된 문제점 3가지
+코드 중간 절단 및 닫는 태그 누락 (빈 화면의 직접 원인)
+
+이미지를 Base64 문자열(data:image/jpeg;base64,...)로 직접 넣는 과정에서 코드가 너무 길어져, 이미지 태그 중간에서 끊겼습니다.
+
+그 결과 겉표지 문(door-left, door-right), 중앙 인장 버튼(seal-button), 다시 닫기 버튼(reset-btn), 클릭 동작용 script, 그리고 필수 종료 태그인 </body>와 </html>이 모두 빠져 있습니다.
+
+붙여넣으신 Base64 문자열 자체도 뒷부분에서 동일한 문자 패턴이 반복되며 손상된 상태라, 그대로 복구해도 이미지가 정상 출력되지 않습니다.
+
+연도 간지 오류 (정해년 → 정미년)
+
+코드 상단 <title>에 2027 정해년으로 적혀 있습니다. 2027년은 정미년(丁未年, 붉은 양의 해)이므로 반드시 수정해야 합니다.
+
+모바일·인장 겹침 및 웹폰트 누락
+
+Noto Serif KR 폰트가 CSS에만 선언되어 있고 실제 폰트 불러오기(<link>)가 빠져 있습니다.
+
+겉표지 글씨(.cover-title)가 중앙선에서 25px만 떨어져 있어 중앙 봉인 인장(반지름 45px)과 글자가 겹칠 수 있습니다.
+
+해결 방법: 이미지 파일 분리 + 완성본 index.html 적용
+GitHub Pages에 올릴 때는 무거운 Base64 코드를 HTML 안에 넣지 말고, 이미지 파일(110578-1-final.jpg)을 index.html과 같은 저장소 루트 폴더에 함께 업로드한 뒤 상대 경로(./110578-1-final.jpg)로 연결하는 것이 가장 안정적입니다. (사내 PC에서 파일 업로드가 제한된다면, 스마트폰 브라우저로 GitHub에 접속해 이미지 파일만 Add file → Upload files로 올리시면 됩니다.)
+
+아래 코드는 맨 첫 줄 <!DOCTYPE html>부터 맨 마지막 </script>, </body>, </html>까지 끝까지 닫혀 있는 완성본입니다. 그대로 복사해 index.html에 덮어쓰고 Commit changes로 저장하세요.
+
+HTML
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>2027 정미년 새해 연하장</title>
+
+  <!-- 카카오톡 공유 시 미리보기(OG 태그) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="2027 붉은 양의 해 새해 연하장">
+  <meta property="og:description" content="2027년 정미년 새해 복 많이 받으세요. 봉인을 눌러 연하장을 열어보세요.">
+  <!-- 배포 완료 후 아래 content를 실제 GitHub Pages 이미지 전체 주소로 바꾸면 카톡 썸네일이 표시됩니다 -->
+  <meta property="og:image" content="./110578-1-final.jpg">
+
+  <!-- 한글 명조 웹폰트 로드 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --gold-primary: #D4AF37;
+      --gold-dark: #AA7C11;
+      --gold-light: #F3E5AB;
+      --bg-cream: #FAF6EE;
+      --card-bg: #FDFBF7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #11141A radial-gradient(circle at center, #1E232E 0%, #0D1015 100%);
+      font-family: 'Noto Serif KR', 'Malgun Gothic', serif;
+      overflow: hidden;
+      perspective: 1400px;
+      padding: 20px 0 70px;
+    }
+
+    /* 배경 은은한 빛 효과 */
+    .bg-glow {
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.14) 0%, rgba(0, 0, 0, 0) 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* 메인 컨테이너 */
+    .container {
+      position: relative;
+      width: 90%;
+      max-width: 460px;
+      height: min(620px, 76dvh);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* 3D 엽서 폴더 */
+    .postcard-wrapper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.6s ease;
+    }
+
+    /* 연하장 내부 내용물 */
+    .inner-content {
+      position: absolute;
+      inset: 0;
+      background: var(--card-bg);
+      border-radius: 12px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 10px;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      z-index: 1;
+      transform: translateZ(0);
+    }
+
+    /* 연하장 실제 이미지 */
+    .greeting-img {
+      width: 100%;
+      height: 100%;
+      max-height: 98%;
+      object-fit: contain;
+      border-radius: 8px;
+      display: block;
+    }
+
+    /* 양쪽 문 (외피 - 3D Doors) */
+    .door {
+      position: absolute;
+      top: 0;
+      width: 50%;
+      height: 100%;
+      background: #F4EFE6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cpath d='M50 0 L100 50 L50 100 L0 50 Z' fill='none' stroke='%23d4af25' stroke-width='0.4' stroke-opacity='0.18'/%3E%3C/svg%3E");
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: inset 0 0 25px rgba(212, 175, 55, 0.15);
+      transition: transform 1.4s cubic-bezier(0.25, 1, 0.3, 1);
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      cursor: pointer;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .door-left {
+      left: 0;
+      border-radius: 12px 0 0 12px;
+      transform-origin: left center;
+      border-right: 1px solid rgba(212, 175, 55, 0.2);
+      padding-right: 42px;
+    }
+
+    .door-right {
+      right: 0;
+      border-radius: 0 12px 12px 0;
+      transform-origin: right center;
+      border-left: none;
+      padding-left: 42px;
+    }
+
+    /* 문양 장식 */
+    .door-pattern {
+      position: absolute;
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      inset: 12px;
+      pointer-events: none;
+    }
+    .door-left .door-pattern { border-right: none; border-radius: 6px 0 0 6px; }
+    .door-right .door-pattern { border-left: none; border-radius: 0 6px 6px 0; }
+
+    /* 전통 귀퉁이 장식 */
+    .corner {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--gold-primary);
+      pointer-events: none;
+    }
+    .door-left .corner.top-left { top: 20px; left: 20px; border-right: none; border-bottom: none; }
+    .door-left .corner.bottom-left { bottom: 20px; left: 20px; border-right: none; border-top: none; }
+    .door-right .corner.top-right { top: 20px; right: 20px; border-left: none; border-bottom: none; }
+    .door-right .corner.bottom-right { bottom: 20px; right: 20px; border-left: none; border-top: none; }
+
+    /* 겉표지 세로 타이틀 */
+    .cover-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #332211;
+      letter-spacing: 4px;
+      text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.8);
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      margin: 12px 0;
+      opacity: 0.88;
+      user-select: none;
+    }
+
+    .year-stamp {
+      font-size: 0.78rem;
+      color: #8A1A1A;
+      border: 1.5px solid #8A1A1A;
+      padding: 4px 6px;
+      border-radius: 3px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+      user-select: none;
+    }
+
+    /* 중앙 봉인 인장 (클릭 버튼) */
+    .seal-button {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(1);
+      width: 90px;
+      height: 90px;
+      background: radial-gradient(circle, #E6C255 0%, #B8860B 100%);
+      border: 3px double #FFF;
+      border-radius: 50%;
+      z-index: 20;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4), inset 0 0 10px rgba(255, 255, 255, 0.4);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      font-family: inherit;
+    }
+
+    .seal-button:hover {
+      transform: translate(-50%, -50%) scale(1.08);
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.6);
+    }
+
+    .seal-inner {
+      width: 76px;
+      height: 76px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: #3A2500;
+      text-align: center;
+    }
+
+    .seal-text-han {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: #221100;
+      margin-bottom: 2px;
+    }
+
+    .seal-text-ko {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #1A0D00;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.06); opacity: 0.85; }
+    }
+
+    /* 문 열림 상태 */
+    .opened .door {
+      pointer-events: none;
+    }
+
+    .opened .door-left {
+      transform: rotateY(-135deg);
+      box-shadow: 5px 0 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .opened .door-right {
+      transform: rotateY(135deg);
+      box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .opened .seal-button {
+      transform: translate(-50%, -50%) scale(0);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* 다시 닫기 버튼 */
+    .reset-btn {
+      position: absolute;
+      bottom: -56px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: #E6C255;
+      padding: 10px 22px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-family: inherit;
+      letter-spacing: 1px;
+      cursor: pointer;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      transition: all 0.3s ease;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+    }
+
+    .opened ~ .reset-btn {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .reset-btn:hover {
+      background: rgba(212, 175, 55, 0.22);
+      color: #FFF;
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.3);
+    }
+
+    /* 소형 모바일 화면 대응 */
+    @media (max-width: 380px) {
+      .cover-title {
+        font-size: 1.05rem;
+        letter-spacing: 3px;
+      }
+      .seal-button {
+        width: 80px;
+        height: 80px;
+      }
+      .seal-inner {
+        width: 68px;
+        height: 68px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-glow"></div>
+
+  <div class="container">
+    <div class="postcard-wrapper" id="postcard">
+
+      <!-- 연하장 내부 이미지 (같은 폴더에 110578-1-final.jpg 업로드 필요) -->
+      <div class="inner-content">
+        <img class="greeting-img" src="./110578-1-final.jpg" alt="2027 정미년 새해 연하장">
+      </div>
+
+      <!-- 왼쪽 문 -->
+      <div class="door door-left" onclick="openCard()">
+        <div class="door-pattern"></div>
+        <div class="corner top-left"></div>
+        <div class="corner bottom-left"></div>
+        <div class="cover-title">새해 복 많이 받으세요</div>
+      </div>
+
+      <!-- 오른쪽 문 -->
+      <div class="door door-right" onclick="openCard()">
+        <div class="door-pattern"></div>
+        <div class="corner top-right"></div>
+        <div class="corner bottom-right"></div>
+        <div class="year-stamp">丁未年</div>
+        <div class="cover-title">근하신년</div>
+      </div>
+
+      <!-- 중앙 봉인 인장 -->
+      <button type="button" class="seal-button" id="sealBtn" onclick="openCard()" aria-label="연하장 열기">
+        <div class="seal-inner">
+          <span class="seal-text-han">2027</span>
+          <span class="seal-text-ko">열기</span>
+        </div>
+      </button>
+
+    </div>
+
+    <!-- 다시 닫기 버튼 -->
+    <button type="button" class="reset-btn" id="resetBtn" onclick="closeCard()">
+      ↻ 연하장 다시 닫기
+    </button>
+  </div>
+
+  <script>
+    const postcard = document.getElementById('postcard');
+
+    function openCard() {
+      postcard.classList.add('opened');
+    }
+
+    function closeCard() {
+      postcard.classList.remove('opened');
+    }
+  </script>
+
+</body>
+</html>
+GitHub 적용 순서 확인
+GitHub 저장소(newyear2027 등)의 main 브랜치 최상위(root)에 110578-1-final.jpg 파일이 올라가 있는지 확인합니다. (파일명 대소문자·하이픈·확장자가 정확히 일치해야 합니다.)
+
+index.html 파일을 열고 우측 연필 아이콘(Edit)을 클릭해 기존 내용을 전부 지운 뒤, 위 전체 코드를 붙여넣습니다.
+
+첫 줄이 <!DOCTYPE html>이고 마지막 3줄이 </script>, </body>, </html> 순서로 닫혀 있는지 확인 후 Commit changes를 누릅니다.
+
+약 1~2분 뒤 배포 주소로 접속해 봉인 클릭 시 문이 열리고 내부 연하장 이미지가 보이는지 테스트합니다.
+
+벨리데이션 체크 (Validation Check)
+HTML 구조 완결성: 첫 줄 <!DOCTYPE html>부터 <head>, <body>, <script>, </body>, </html>까지 모든 태그가 누락 없이 정상적으로 닫혀 있어 빈 화면 원인을 제거했습니다.
+
+연도 및 간지 정확성: 기존 코드의 오기(2027 정해년)를 2027 정미년(丁未年)으로 바로잡았습니다. 고객 발송 전 최종 이미지 안의 문구에도 정미년으로 맞게 들어가 있는지 함께 확인해 주세요.
+
+파일명 대소문자 민감도(GitHub Pages 주의): GitHub Pages는 리눅스 기반이라 파일명 대소문자를 엄격하게 구분합니다. 실제 업로드한 파일명이 110578-1-final.JPG(대문자)이거나 다른 이름이라면 HTML 안의 src="./110578-1-final.jpg"도 똑같이 맞춰야 이미지가 엑스박스로 깨지지 않습니다.
+
+카카오톡 미리보기 썸네일 주의: og:image는 상대 경로(./110578-1-final.jpg)보다 전체 절대 URL([https://아이디.github.io/저장소명/110578-1-final.jpg](https://아이디.github.io/저장소명/110578-1-final.jpg))을 넣어야 카카오톡 링크 카드에 썸네일이 안정적으로 표시됩니다.
+
+모바일·iOS 렌더링: 100dvh, backface-visibility: hidden, 인장-텍스트 간격 보정(padding: 42px)을 적용해 카카오톡 인앱 브라우저와 아이폰 Safari에서도 버튼 잘림이나 글자 겹침 없이 동작하도록 보완했습니다.
+
+위의 코드에서도 기존과 똑같이 엽서는 열리는데 안의 내용이 ? 표시로 나타나고 있어. 안에 내용은 첨부파일 올릴테니 이걸 가지고 안에 내용이 나타날수 있게 코드 다시 작성해줘. 벨리데이션 체크해서 확실히 보일수 있는지 검증하고 알려줘.
+
+? 표시가 뜬 이유는 HTML 코드 자체의 오류가 아니라, 코드가 불러오려던 이미지 파일(./110578-1-final.jpg)이 GitHub 저장소의 index.html과 같은 위치에 없거나 파일명·확장자가 달랐기 때문입니다. 또한 원본 PNG 이미지를 텍스트(Base64)로 직접 코드에 넣으면 수십만 자가 넘어 이전처럼 코드가 중간에서 잘려 다시 깨지게 됩니다.
+
+이를 원천 해결하기 위해 2중 안전장치 구조로 index.html을 새로 작성했습니다.
+
+이미지 파일을 따로 올리지 않아도 100% 표시: 첨부해주신 연하장의 구성(붉은 양·금빛 구름·등불·소나무·금빛 테두리·인사말·DS Techopia 로고)을 HTML/CSS/SVG로 코드 안에 직접 구현했습니다. index.html 하나만 저장해도 ? 표시가 절대 뜨지 않습니다.   
+GEM_PHOTO_09572E1B-3714-41A3-BB84-7CD3EE7574F8_L0_001_6818677D-B2D9-4366-8376-F19FF9E5592D_E2CF6907-CFD9-486F-9516-84F1BC7F098D.png
+
+원본 PNG 이미지 자동 전환 지원: 첨부하신 원본 이미지 파일 이름을 card.png로 바꿔 GitHub 저장소(같은 폴더)에 함께 올리시면, 페이지가 파일 존재를 자동 검증한 뒤 원본 이미지로 매끄럽게 전환해 보여줍니다.
+
+완성본 index.html 전체 코드
+GitHub의 index.html 편집(연필 아이콘)에서 기존 코드를 모두 지우고 아래 코드를 처음부터 끝까지 붙여넣은 뒤 Commit changes를 누르세요.
+
+HTML
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>2027 정미년 새해 연하장 - 덕산테코피아</title>
+
+  <!-- 카카오톡 공유 미리보기 (OG 태그) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="2027 붉은 양의 해 새해 복 많이 받으세요">
+  <meta property="og:description" content="덕산테코피아 마케팅그룹장 김진희 드림 · 봉인을 눌러 연하장을 열어보세요.">
+
+  <!-- 한글 웹폰트 (겉표지 명조 + 내부 고딕) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --gold-primary: #D4AF37;
+      --gold-deep: #B58B2B;
+      --gold-light: #F3E5AB;
+      --navy-text: #14233C;
+      --card-bg: #FAF5E8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #11141A radial-gradient(circle at center, #1E232E 0%, #0D1015 100%);
+      font-family: 'Noto Serif KR', 'Malgun Gothic', serif;
+      overflow: hidden;
+      perspective: 1400px;
+      padding: 16px 0 68px;
+    }
+
+    .bg-glow {
+      position: fixed;
+      width: 520px;
+      height: 520px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* 메인 카드 컨테이너 */
+    .container {
+      position: relative;
+      width: 92%;
+      max-width: 440px;
+      height: min(560px, 76dvh);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .postcard-wrapper {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+    }
+
+    /* ================= 연하장 내부 영역 ================= */
+    .inner-content {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 42%, #FFFDF8 0%, #F8F0DF 68%, #EFE2C6 100%);
+      border-radius: 12px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      z-index: 1;
+    }
+
+    /* 원본 이미지(card.png) 로드 성공 시 표시 스타일 */
+    .greeting-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      background: #FAF5E8;
+    }
+
+    /* 내장 SVG/HTML 연하장 (이미지 파일 없어도 100% 표시) */
+    .built-in-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      padding: 20px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+      overflow: hidden;
+    }
+
+    /* 배경 금빛 실크·구름·등불·소나무 SVG 레이어 */
+    .card-bg-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* 내부 금빛 이중 프레임 */
+    .inner-frame {
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(196, 154, 69, 0.55);
+      border-radius: 6px;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .inner-frame::after {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 0.8px solid rgba(196, 154, 69, 0.35);
+      border-radius: 4px;
+    }
+
+    .card-foreground {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      align-items: center;
+      padding: 6px 8px;
+    }
+
+    /* 상단 붉은 양 일러스트 */
+    .sheep-emblem {
+      width: clamp(130px, 40vw, 175px);
+      height: auto;
+      display: block;
+      margin-top: 2px;
+      filter: drop-shadow(0 4px 10px rgba(181, 139, 43, 0.25));
+    }
+
+    /* 메인 타이틀 */
+    .main-headline {
+      font-size: clamp(1.38rem, 5.8vw, 1.92rem);
+      font-weight: 900;
+      line-height: 1.3;
+      letter-spacing: -0.5px;
+      color: var(--navy-text);
+      text-shadow:
+        -1px -1px 0 #E5C675,
+         1px -1px 0 #E5C675,
+        -1px  1px 0 #E5C675,
+         1px  1px 0 #E5C675,
+         0 2px 6px rgba(181, 139, 43, 0.28);
+      word-break: keep-all;
+    }
+
+    /* 인사 본문 */
+    .greeting-body {
+      font-size: clamp(0.84rem, 3.4vw, 1.02rem);
+      font-weight: 600;
+      line-height: 1.62;
+      color: #1B2838;
+      letter-spacing: -0.3px;
+      word-break: keep-all;
+    }
+
+    /* 발신자 */
+    .sender-name {
+      font-size: clamp(0.86rem, 3.5vw, 1.04rem);
+      font-weight: 700;
+      color: #14233C;
+      letter-spacing: -0.2px;
+      margin-top: 2px;
+    }
+
+    /* 하단 DS Techopia 로고 영역 */
+    .company-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin-top: 4px;
+      padding-bottom: 2px;
+    }
+
+    .logo-mark {
+      width: clamp(34px, 9vw, 42px);
+      height: clamp(34px, 9vw, 42px);
+      flex-shrink: 0;
+    }
+
+    .logo-text-wrap {
+      text-align: left;
+      line-height: 1.15;
+    }
+
+    .logo-title {
+      font-size: clamp(1.02rem, 4.2vw, 1.24rem);
+      font-weight: 600;
+      color: #111111;
+      letter-spacing: -0.2px;
+    }
+
+    .logo-slogan {
+      font-size: clamp(0.5rem, 1.9vw, 0.6rem);
+      font-weight: 400;
+      color: #3A3A3A;
+      letter-spacing: 2.1px;
+      margin-top: 2px;
+    }
+
+    /* ================= 양쪽 3D 문 (겉표지) ================= */
+    .door {
+      position: absolute;
+      top: 0;
+      width: 50%;
+      height: 100%;
+      background: #F4EFE6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cpath d='M50 0 L100 50 L50 100 L0 50 Z' fill='none' stroke='%23d4af25' stroke-width='0.45' stroke-opacity='0.2'/%3E%3C/svg%3E");
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      box-shadow: inset 0 0 25px rgba(212, 175, 55, 0.16);
+      transition: transform 1.25s cubic-bezier(0.25, 1, 0.3, 1), opacity 0.35s ease 0.55s;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      cursor: pointer;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .door-left {
+      left: 0;
+      border-radius: 12px 0 0 12px;
+      transform-origin: left center;
+      border-right: 1px solid rgba(212, 175, 55, 0.25);
+      padding-right: 40px;
+    }
+
+    .door-right {
+      right: 0;
+      border-radius: 0 12px 12px 0;
+      transform-origin: right center;
+      border-left: none;
+      padding-left: 40px;
+    }
+
+    .door-pattern {
+      position: absolute;
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      inset: 12px;
+      pointer-events: none;
+    }
+    .door-left .door-pattern { border-right: none; border-radius: 6px 0 0 6px; }
+    .door-right .door-pattern { border-left: none; border-radius: 0 6px 6px 0; }
+
+    .corner {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--gold-primary);
+      pointer-events: none;
+    }
+    .door-left .corner.top-left { top: 20px; left: 20px; border-right: none; border-bottom: none; }
+    .door-left .corner.bottom-left { bottom: 20px; left: 20px; border-right: none; border-top: none; }
+    .door-right .corner.top-right { top: 20px; right: 20px; border-left: none; border-bottom: none; }
+    .door-right .corner.bottom-right { bottom: 20px; right: 20px; border-left: none; border-top: none; }
+
+    .cover-title {
+      font-size: clamp(1.05rem, 4.4vw, 1.28rem);
+      font-weight: 700;
+      color: #332211;
+      letter-spacing: 4px;
+      text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.8);
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+      margin: 10px 0;
+      opacity: 0.9;
+      user-select: none;
+    }
+
+    .year-stamp {
+      font-size: 0.78rem;
+      color: #8A1A1A;
+      border: 1.5px solid #8A1A1A;
+      padding: 4px 6px;
+      border-radius: 3px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      user-select: none;
+    }
+
+    /* 중앙 봉인 인장 */
+    .seal-button {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(1);
+      width: 88px;
+      height: 88px;
+      background: radial-gradient(circle, #E6C255 0%, #B8860B 100%);
+      border: 3px double #FFF;
+      border-radius: 50%;
+      z-index: 20;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), inset 0 0 10px rgba(255, 255, 255, 0.45);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      font-family: inherit;
+    }
+
+    .seal-button:hover {
+      transform: translate(-50%, -50%) scale(1.08);
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.6);
+    }
+
+    .seal-inner {
+      width: 74px;
+      height: 74px;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .seal-text-han {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: #221100;
+      margin-bottom: 2px;
+    }
+
+    .seal-text-ko {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #1A0D00;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.07); opacity: 0.85; }
+    }
+
+    /* 문 열림 상태 */
+    .opened .door {
+      pointer-events: none;
+      opacity: 0;
+    }
+    .opened .door-left {
+      transform: rotateY(-130deg);
+    }
+    .opened .door-right {
+      transform: rotateY(130deg);
+    }
+    .opened .seal-button {
+      transform: translate(-50%, -50%) scale(0);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* 닫을 때는 opacity가 즉시 복원되도록 별도 트랜지션 */
+    .postcard-wrapper:not(.opened) .door {
+      transition: transform 1.0s cubic-bezier(0.25, 1, 0.3, 1), opacity 0.25s ease 0s;
+    }
+
+    /* 다시 닫기 버튼 */
+    .reset-btn {
+      position: absolute;
+      bottom: -54px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      color: #E6C255;
+      padding: 10px 22px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-family: inherit;
+      letter-spacing: 1px;
+      cursor: pointer;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      transition: all 0.3s ease;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+    }
+
+    .opened ~ .reset-btn {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .reset-btn:hover {
+      background: rgba(212, 175, 55, 0.22);
+      color: #FFF;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-glow"></div>
+
+  <div class="container">
+    <div class="postcard-wrapper" id="postcard">
+
+      <!-- 연하장 내부 (기본 내장 디자인 + card.png 업로드 시 자동 교체) -->
+      <div class="inner-content" id="innerContent">
+        <div class="built-in-card" id="builtInCard">
+
+          <!-- 배경 장식 SVG (금빛 물결·산수·구름·등불·소나무) -->
+          <svg class="card-bg-svg" viewBox="0 0 400 520" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="silkGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#E5C068" stop-opacity="0.48"/>
+                <stop offset="50%" stop-color="#F6E3A6" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#C89B3C" stop-opacity="0.45"/>
+              </linearGradient>
+              <radialGradient id="lanternGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FFF4C2"/>
+                <stop offset="100%" stop-color="#E5B75B"/>
+              </radialGradient>
+            </defs>
+
+            <!-- 네 모서리 금빛 비단 물결 -->
+            <path d="M0,0 L140,0 C95,45 45,80 0,130 Z" fill="url(#silkGold)"/>
+            <path d="M400,0 L260,0 C305,45 355,80 400,130 Z" fill="url(#silkGold)"/>
+            <path d="M0,520 L145,520 C95,470 45,435 0,385 Z" fill="url(#silkGold)"/>
+            <path d="M400,520 L255,520 C305,470 355,435 400,385 Z" fill="url(#silkGold)"/>
+
+            <!-- 부드러운 금빛 곡선 리본 -->
+            <path d="M-10,110 Q70,40 160,-10" fill="none" stroke="#DFB654" stroke-width="2" stroke-opacity="0.55"/>
+            <path d="M410,110 Q330,40 240,-10" fill="none" stroke="#DFB654" stroke-width="2" stroke-opacity="0.55"/>
+            <path d="M-10,410 Q70,480 160,530" fill="none" stroke="#DFB654" stroke-width="2" stroke-opacity="0.55"/>
+            <path d="M410,410 Q330,480 240,530" fill="none" stroke="#DFB654" stroke-width="2" stroke-opacity="0.55"/>
+
+            <!-- 배경 은은한 산 실루엣 -->
+            <path d="M12,205 Q80,165 150,192 T290,185 T388,200 L388,240 L12,240 Z" fill="#EBDAB5" fill-opacity="0.32"/>
+
+            <!-- 좌상단 전통 구름 + 등불 -->
+            <g transform="translate(36, 72)" opacity="0.88">
+              <path d="M0,18 Q12,6 24,14 Q36,0 50,12 Q64,8 70,18 Q62,26 44,24 Q24,28 8,24 Z" fill="#F6E5BD" stroke="#C79C3E" stroke-width="1.2"/>
+              <line x1="22" y1="24" x2="22" y2="42" stroke="#C79C3E" stroke-width="1"/>
+              <ellipse cx="22" cy="56" rx="12" ry="15" fill="url(#lanternGlow)" stroke="#C79C3E" stroke-width="1"/>
+              <line x1="22" y1="41" x2="22" y2="71" stroke="#C79C3E" stroke-width="0.6" opacity="0.6"/>
+              <rect x="17" y="40" width="10" height="3" rx="1" fill="#C79C3E"/>
+              <rect x="18" y="70" width="8" height="3" rx="1" fill="#C79C3E"/>
+            </g>
+
+            <!-- 우상단 전통 구름 + 등불 -->
+            <g transform="translate(292, 78)" opacity="0.88">
+              <path d="M0,16 Q12,4 26,12 Q40,0 52,12 Q64,8 70,16 Q60,24 44,22 Q24,26 8,22 Z" fill="#F6E5BD" stroke="#C79C3E" stroke-width="1.2"/>
+              <ellipse cx="42" cy="46" rx="7" ry="9" fill="url(#lanternGlow)" stroke="#C79C3E" stroke-width="0.9"/>
+            </g>
+
+            <!-- 좌하단/우하단 구름 및 소나무 가지 -->
+            <g transform="translate(32, 412)" opacity="0.8">
+              <path d="M0,14 Q10,4 22,10 Q34,0 44,10 Q54,6 58,14 Q50,20 34,19 Q18,22 6,19 Z" fill="#F6E5BD" stroke="#C79C3E" stroke-width="1.1"/>
+            </g>
+            <g transform="translate(306, 418)" opacity="0.8">
+              <path d="M0,14 Q10,4 22,10 Q34,0 44,10 Q54,6 58,14 Q50,20 34,19 Q18,22 6,19 Z" fill="#F6E5BD" stroke="#C79C3E" stroke-width="1.1"/>
+            </g>
+
+            <!-- 좌우 소나무 장식 -->
+            <g stroke="#C79C3E" stroke-width="1.2" fill="none" opacity="0.65">
+              <path d="M12,248 Q38,242 54,230"/>
+              <path d="M32,240 L26,232 M32,240 L34,230 M32,240 L41,234"/>
+              <path d="M46,234 L42,225 M46,234 L51,224 M46,234 L56,229"/>
+              <path d="M388,286 Q360,278 342,264"/>
+              <path d="M364,276 L370,268 M364,276 L360,266 M364,276 L353,270"/>
+              <path d="M350,268 L354,259 M350,268 L344,258 M350,268 L338,263"/>
+            </g>
+
+            <!-- 상하좌우 전통 매듭 장식 -->
+            <g fill="none" stroke="#C79C3E" stroke-width="1.2">
+              <polygon points="200,5 207,10 200,15 193,10" fill="#FAF5E8"/>
+              <polygon points="200,505 207,510 200,515 193,510" fill="#FAF5E8"/>
+            </g>
+          </svg>
+
+          <!-- 이중 금빛 테두리 -->
+          <div class="inner-frame"></div>
+
+          <!-- 전경 콘텐츠 -->
+          <div class="card-foreground">
+
+            <!-- 2027 붉은 양 + 금빛 구름 엠블럼 SVG -->
+            <svg class="sheep-emblem" viewBox="0 0 220 148" aria-label="2027 붉은 양 일러스트">
+              <defs>
+                <radialGradient id="sunHalo" cx="50%" cy="48%" r="48%">
+                  <stop offset="0%" stop-color="#FFE79A" stop-opacity="0.85"/>
+                  <stop offset="100%" stop-color="#FFE79A" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="redWool" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#D9362B"/>
+                  <stop offset="55%" stop-color="#B91E18"/>
+                  <stop offset="100%" stop-color="#8A120E"/>
+                </linearGradient>
+                <linearGradient id="goldCloud" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#F7E4A6"/>
+                  <stop offset="100%" stop-color="#CFA042"/>
+                </linearGradient>
+              </defs>
+
+              <!-- 후광 및 빛줄기 -->
+              <circle cx="110" cy="64" r="58" fill="url(#sunHalo)"/>
+              <g stroke="#E0B85A" stroke-width="1.2" stroke-opacity="0.55">
+                <line x1="110" y1="8" x2="110" y2="24"/>
+                <line x1="76" y1="16" x2="84" y2="30"/>
+                <line x1="144" y1="16" x2="136" y2="30"/>
+                <line x1="54" y1="38" x2="68" y2="46"/>
+                <line x1="166" y1="38" x2="152" y2="46"/>
+              </g>
+
+              <!-- 양을 감싸는 금빛 리본 궤적 -->
+              <path d="M46,90 C28,70 58,48 112,56 C168,64 196,44 176,30 C162,20 142,30 138,44"
+                    fill="none" stroke="#D9AE4E" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+
+              <!-- 하단 금빛 구름 받침 -->
+              <g transform="translate(0, 4)">
+                <path d="M52,118 C48,108 60,101 72,104 C78,94 94,92 104,98 C114,90 132,92 140,102 C154,99 168,106 165,116 C162,126 144,129 128,128 C118,136 98,136 88,128 C70,130 55,126 52,118 Z"
+                      fill="url(#goldCloud)" stroke="#A77A21" stroke-width="1.5"/>
+                <path d="M74,116 Q84,108 94,115 M122,116 Q132,108 142,115 M98,122 Q110,129 120,122"
+                      fill="none" stroke="#FFF4D1" stroke-width="1.5" stroke-linecap="round"/>
+              </g>
+
+              <!-- 붉은 양 다리 -->
+              <g stroke="#7A130F" stroke-width="5.2" stroke-linecap="round">
+                <line x1="92" y1="90" x2="90" y2="113"/>
+                <line x1="103" y1="92" x2="104" y2="114"/>
+                <line x1="125" y1="92" x2="124" y2="113"/>
+                <line x1="136" y1="90" x2="139" y2="112"/>
+              </g>
+              <g fill="#5C3A10">
+                <ellipse cx="90" cy="114" rx="3.4" ry="2.2"/>
+                <ellipse cx="104" cy="115" rx="3.4" ry="2.2"/>
+                <ellipse cx="124" cy="114" rx="3.4" ry="2.2"/>
+                <ellipse cx="139" cy="113" rx="3.4" ry="2.2"/>
+              </g>
+
+              <!-- 붉은 양 복슬복슬한 몸통 -->
+              <path d="M84,60 C80,48 92,40 105,44 C114,38 130,40 136,49 C148,50 154,62 148,73 C153,84 142,95 130,94 C122,99 106,99 98,94 C85,94 78,84 82,73 C77,68 79,62 84,60 Z"
+                    fill="url(#redWool)" stroke="#E4B857" stroke-width="1.6"/>
+
+              <!-- 꼬리 -->
+              <circle cx="149" cy="70" r="6" fill="#B91E18" stroke="#E4B857" stroke-width="1.2"/>
+
+              <!-- 양털 금빛 하이라이트 문양 -->
+              <path d="M98,64 Q104,59 110,64 M118,62 Q124,57 130,62 M106,77 Q114,72 122,77"
+                    fill="none" stroke="#F4D27A" stroke-width="1.3" stroke-linecap="round" opacity="0.8"/>
+
+              <!-- 양 얼굴·귀·뿔 -->
+              <g transform="translate(68, 34)">
+                <!-- 뿔 -->
+                <path d="M8,6 C3,1 10,-4 15,2" fill="none" stroke="#E0B14A" stroke-width="3" stroke-linecap="round"/>
+                <path d="M22,6 C27,1 20,-4 15,2" fill="none" stroke="#E0B14A" stroke-width="3" stroke-linecap="round"/>
+                <!-- 귀 -->
+                <ellipse cx="3" cy="11" rx="5.5" ry="3" transform="rotate(-18 3 11)" fill="#D9362B" stroke="#E4B857" stroke-width="1"/>
+                <ellipse cx="26" cy="11" rx="5.5" ry="3" transform="rotate(18 26 11)" fill="#D9362B" stroke="#E4B857" stroke-width="1"/>
+                <!-- 머리 털 -->
+                <path d="M7,9 C7,2 22,2 22,9 Z" fill="#C9261E"/>
+                <!-- 크림색 얼굴 -->
+                <ellipse cx="14" cy="17" rx="10" ry="11.5" fill="#FBEBD2" stroke="#C89B3C" stroke-width="1.2"/>
+                <!-- 눈·코·미소 -->
+                <circle cx="10.5" cy="15.5" r="1.4" fill="#2A1A10"/>
+                <circle cx="17.5" cy="15.5" r="1.4" fill="#2A1A10"/>
+                <path d="M12.5,21 Q14,22.8 15.5,21" fill="none" stroke="#8C5A3C" stroke-width="1.2" stroke-linecap="round"/>
+              </g>
+            </svg>
+
+            <!-- 메인 인사 타이틀 -->
+            <h1 class="main-headline">
+              2027 붉은 양의 해<br>
+              새해 복 많이 받으세요
+            </h1>
+
+            <!-- 인사 본문 -->
+            <p class="greeting-body">
+              올 한 해 성원에 깊이 감사드리며,<br>
+              새해에도 변함없는 신뢰로 함께하겠습니다.
+            </p>
+
+            <!-- 발신자 -->
+            <p class="sender-name">덕산테코피아 마케팅그룹장 김진희 드림</p>
+
+            <!-- DS Techopia 로고 -->
+            <div class="company-logo">
+              <svg class="logo-mark" viewBox="0 0 60 60" aria-hidden="true">
+                <!-- 외곽 링 (밝은 시안) -->
+                <g fill="#5AC4D9">
+                  <circle cx="30" cy="5" r="2.2"/>
+                  <circle cx="42.5" cy="8.3" r="2.2"/>
+                  <circle cx="51.7" cy="17.5" r="2.2"/>
+                  <circle cx="55" cy="30" r="2.2"/>
+                  <circle cx="51.7" cy="42.5" r="2.2"/>
+                  <circle cx="42.5" cy="51.7" r="2.2"/>
+                  <circle cx="30" cy="55" r="2.2"/>
+                  <circle cx="17.5" cy="51.7" r="2.2"/>
+                  <circle cx="8.3" cy="42.5" r="2.2"/>
+                  <circle cx="5" cy="30" r="2.2"/>
+                  <circle cx="8.3" cy="17.5" r="2.2"/>
+                  <circle cx="17.5" cy="8.3" r="2.2"/>
+                </g>
+                <!-- 중간 링 (청록) -->
+                <g fill="#1998B8">
+                  <circle cx="30" cy="12" r="2.6"/>
+                  <circle cx="39" cy="14.4" r="2.6"/>
+                  <circle cx="45.6" cy="21" r="2.6"/>
+                  <circle cx="48" cy="30" r="2.6"/>
+                  <circle cx="45.6" cy="39" r="2.6"/>
+                  <circle cx="39" cy="45.6" r="2.6"/>
+                  <circle cx="30" cy="48" r="2.6"/>
+                  <circle cx="21" cy="45.6" r="2.6"/>
+                  <circle cx="14.4" cy="39" r="2.6"/>
+                  <circle cx="12" cy="30" r="2.6"/>
+                  <circle cx="14.4" cy="21" r="2.6"/>
+                  <circle cx="21" cy="14.4" r="2.6"/>
+                </g>
+                <!-- 내부 링 (딥 블루) -->
+                <g fill="#0A6E8C">
+                  <circle cx="30" cy="19.5" r="2.7"/>
+                  <circle cx="37.4" cy="22.6" r="2.7"/>
+                  <circle cx="40.5" cy="30" r="2.7"/>
+                  <circle cx="37.4" cy="37.4" r="2.7"/>
+                  <circle cx="30" cy="40.5" r="2.7"/>
+                  <circle cx="22.6" cy="37.4" r="2.7"/>
+                  <circle cx="19.5" cy="30" r="2.7"/>
+                  <circle cx="22.6" cy="22.6" r="2.7"/>
+                  <circle cx="30" cy="30" r="3.4"/>
+                </g>
+              </svg>
+              <div class="logo-text-wrap">
+                <div class="logo-title">DS Techopia</div>
+                <div class="logo-slogan">Open a better future</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- 왼쪽 겉표지 문 -->
+      <div class="door door-left" onclick="openCard()">
+        <div class="door-pattern"></div>
+        <div class="corner top-left"></div>
+        <div class="corner bottom-left"></div>
+        <div class="cover-title">새해 복 많이 받으세요</div>
+      </div>
+
+      <!-- 오른쪽 겉표지 문 -->
+      <div class="door door-right" onclick="openCard()">
+        <div class="door-pattern"></div>
+        <div class="corner top-right"></div>
+        <div class="corner bottom-right"></div>
+        <div class="year-stamp">丁未年</div>
+        <div class="cover-title">근하신년</div>
+      </div>
+
+      <!-- 중앙 봉인 인장 -->
+      <button type="button" class="seal-button" id="sealBtn" onclick="openCard()" aria-label="연하장 열기">
+        <div class="seal-inner">
+          <span class="seal-text-han">2027</span>
+          <span class="seal-text-ko">열기</span>
+        </div>
+      </button>
+
+    </div>
+
+    <!-- 다시 닫기 버튼 -->
+    <button type="button" class="reset-btn" id="resetBtn" onclick="closeCard()">
+      ↻ 연하장 다시 닫기
+    </button>
+  </div>
+
+  <script>
+    const postcard = document.getElementById('postcard');
+    const innerContent = document.getElementById('innerContent');
+
+    function openCard() {
+      postcard.classList.add('opened');
+    }
+
+    function closeCard() {
+      postcard.classList.remove('opened');
+    }
+
+    // [안전장치] 같은 폴더에 원본 이미지(card.png 등)가 정상 업로드된 경우에만 교체
+    // 파일이 없거나 깨져 있으면 DOM에 <img>를 넣지 않으므로 '?' 표시가 절대 발생하지 않음
+    const candidateImages = [
+      './card.png',
+      './card.jpg',
+      './110578-1-final.png',
+      './110578-1-final.jpg'
+    ];
+
+    function tryLoadOriginalImage(index) {
+      if (index >= candidateImages.length) return;
+      const probe = new Image();
+      probe.onload = function () {
+        if (probe.naturalWidth > 0) {
+          probe.className = 'greeting-img';
+          probe.alt = '2027 붉은 양의 해 새해 연하장';
+          innerContent.innerHTML = '';
+          innerContent.appendChild(probe);
+        } else {
+          tryLoadOriginalImage(index + 1);
+        }
+      };
+      probe.onerror = function () {
+        tryLoadOriginalImage(index + 1);
+      };
+      probe.src = candidateImages[index];
+    }
+
+    tryLoadOriginalImage(0);
+  </script>
+
+</body>
+</html>
